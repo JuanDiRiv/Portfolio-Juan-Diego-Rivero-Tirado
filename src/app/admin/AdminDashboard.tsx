@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/card";
 import { AdminLogoutButton } from "@/app/admin/AdminLogoutButton";
@@ -129,7 +129,7 @@ export function AdminDashboard({
     cvPublished: SiteContentDoc | null;
 }) {
     const [allRows, setAllRows] = useState<AdminClickRow[]>(rows);
-    const [selectedSessionId, setSelectedSessionId] = useState<string>("ALL");
+    const [requestedSessionId, setSelectedSessionId] = useState<string>("ALL");
     const [deleting, setDeleting] = useState(false);
     const [activeTab, setActiveTab] = useState<"analytics" | "cv">(
         cvDraft ? "cv" : "analytics"
@@ -144,12 +144,10 @@ export function AdminDashboard({
         return [...set].sort();
     }, [allRows]);
 
-    useEffect(() => {
-        if (selectedSessionId === "ALL") return;
-        if (!sessionIds.includes(selectedSessionId)) {
-            setSelectedSessionId("ALL");
-        }
-    }, [selectedSessionId, sessionIds]);
+    // Si la sesión elegida ya no existe (se borraron sus clics), vuelve a "ALL".
+    const selectedSessionId = sessionIds.includes(requestedSessionId)
+        ? requestedSessionId
+        : "ALL";
 
     const filteredRows = useMemo(() => {
         if (selectedSessionId === "ALL") return allRows;

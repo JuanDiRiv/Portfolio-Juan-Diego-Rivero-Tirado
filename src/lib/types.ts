@@ -16,10 +16,11 @@ export type Project = {
     src: string;
     alt: string;
   };
+  /** Lo más destacado, en frases cortas. */
+  highlights?: string[];
   links?: {
     demo?: ProjectLink;
     repo?: ProjectLink;
-    code?: ProjectLink;
   };
   featured?: boolean;
 };
@@ -140,6 +141,8 @@ export type I18n = {
   };
   home: {
     featuredProjectsTitle: string;
+    featuredProjectsHeading: string;
+    viewAllProjects: string;
     skillsTitle: string;
     experienceTitle: string;
     experienceSubtitle: string;
@@ -154,7 +157,8 @@ export type I18n = {
     filterByTech: string;
     filterByType: string;
     clear: string;
-    moreProjectsTitle: string;
+    all: string;
+    empty: string;
   };
   about: {
     title: string;

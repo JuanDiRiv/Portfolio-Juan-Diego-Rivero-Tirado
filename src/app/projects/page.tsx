@@ -37,12 +37,10 @@ export default function ProjectsPage() {
     return techOk && typeOk;
   });
 
-  const featured = filtered.filter((p) => p.featured);
-  const more = filtered.filter((p) => !p.featured);
 
   return (
     <main>
-      <Section className="pt-10">
+      <Section className="pt-28">
         <Container>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {t.projects.title}
@@ -53,15 +51,19 @@ export default function ProjectsPage() {
 
           <div className="mt-6 grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-3 sm:items-end">
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-muted-foreground">
+              <label
+                htmlFor="filter-tech"
+                className="text-xs font-semibold text-muted-foreground"
+              >
                 {t.projects.filterByTech}
               </label>
               <select
-                className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+                id="filter-tech"
+                className="h-10 rounded-xl border border-border bg-background px-3 text-base sm:text-sm"
                 value={selectedTech}
                 onChange={(e) => setSelectedTech(e.target.value)}
               >
-                <option value="">—</option>
+                <option value="">{t.projects.all}</option>
                 {techOptions.map((tech) => (
                   <option key={tech} value={tech}>
                     {tech}
@@ -71,15 +73,19 @@ export default function ProjectsPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-muted-foreground">
+              <label
+                htmlFor="filter-type"
+                className="text-xs font-semibold text-muted-foreground"
+              >
                 {t.projects.filterByType}
               </label>
               <select
-                className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+                id="filter-type"
+                className="h-10 rounded-xl border border-border bg-background px-3 text-base sm:text-sm"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
               >
-                <option value="">—</option>
+                <option value="">{t.projects.all}</option>
                 {typeOptions.map((type) => (
                   <option key={type} value={type}>
                     {type}
@@ -103,24 +109,21 @@ export default function ProjectsPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4">
-            {featured.map((p) => (
-              <ProjectCard key={p.id} project={p} />
-            ))}
-          </div>
-
-          {more.length > 0 ? (
-            <>
-              <h2 className="mt-12 text-xl font-semibold tracking-tight sm:text-2xl">
-                {t.projects.moreProjectsTitle}
-              </h2>
-              <div className="mt-6 grid gap-4">
-                {more.map((p) => (
-                  <ProjectCard key={p.id} project={p} />
-                ))}
-              </div>
-            </>
-          ) : null}
+          {filtered.length > 0 ? (
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {filtered.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  headingLevel="h2"
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 text-sm text-muted-foreground" role="status">
+              {t.projects.empty}
+            </p>
+          )}
         </Container>
       </Section>
     </main>

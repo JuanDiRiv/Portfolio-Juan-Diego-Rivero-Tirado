@@ -23,11 +23,11 @@ export function AnimatedSection({
       ref={ref}
       id={id}
       className={className}
-      initial={shouldReduce ? false : { opacity: 0, y: 40 }}
-      animate={shouldReduce ? undefined : (isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 })}
+      initial={{ opacity: 0, y: 40 }}
+      animate={shouldReduce || isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{
-        duration: 0.6,
-        delay,
+        duration: shouldReduce ? 0 : 0.6,
+        delay: shouldReduce ? 0 : delay,
         ease: [0.25, 0.4, 0.25, 1],
       }}
     >
@@ -53,11 +53,11 @@ export function AnimatedDiv({
     <motion.div
       ref={ref}
       className={className}
-      initial={shouldReduce ? false : { opacity: 0, y: 30 }}
-      animate={shouldReduce ? undefined : (isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 })}
+      initial={{ opacity: 0, y: 30 }}
+      animate={shouldReduce || isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{
-        duration: 0.5,
-        delay,
+        duration: shouldReduce ? 0 : 0.5,
+        delay: shouldReduce ? 0 : delay,
         ease: [0.25, 0.4, 0.25, 1],
       }}
     >

@@ -39,6 +39,7 @@ export function ExperienceSection({
                 item={item}
                 index={i}
                 presentLabel={t.home.present}
+                locale={locale}
               />
             ))}
           </div>
@@ -52,10 +53,12 @@ function TimelineItem({
   item,
   index,
   presentLabel,
+  locale,
 }: {
   item: Experience;
   index: number;
   presentLabel: string;
+  locale: Locale;
 }) {
   const isLeft = index % 2 === 0;
   const neonColors = ["accent", "neon-magenta", "neon-green"] as const;
@@ -84,8 +87,8 @@ function TimelineItem({
 
   const c = colorMap[color];
 
-  const startFormatted = formatDate(item.startDate);
-  const endFormatted = item.endDate ? formatDate(item.endDate) : presentLabel;
+  const startFormatted = formatDate(item.startDate, locale);
+  const endFormatted = item.endDate ? formatDate(item.endDate, locale) : presentLabel;
 
   return (
     <div className="relative grid grid-cols-[40px_1fr] sm:grid-cols-2 gap-4 sm:gap-8">
@@ -102,7 +105,7 @@ function TimelineItem({
       {/* Card */}
       <AnimatedDiv
         delay={0.15 * (index + 1)}
-        className={`col-start-2 sm:col-start-auto ${isLeft ? "order-1 sm:text-right" : "order-2"}`}
+        className={`col-start-2 sm:col-start-auto ${isLeft ? "order-1" : "order-2"}`}
       >
         <div
           className={`rounded-2xl border border-border/50 bg-card/50 p-6 transition-all glass ${c.border}`}
@@ -140,14 +143,14 @@ function TimelineItem({
           </p>
 
           {/* Highlights */}
-          <ul className={`mt-4 space-y-2 ${isLeft ? "sm:text-right" : ""}`}>
+          <ul className={`mt-4 space-y-2`}>
             {item.highlights.map((h) => (
               <li
                 key={h}
-                className={`flex items-start gap-2 text-sm leading-6 text-muted-foreground ${isLeft ? "sm:flex-row-reverse" : ""}`}
+                className={`flex items-start gap-2 text-sm leading-6 text-muted-foreground`}
               >
                 <span
-                  className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${c.highlight}`}
+                  className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${c.highlight}`}
                 />
                 {h}
               </li>
@@ -156,7 +159,7 @@ function TimelineItem({
 
           {/* Tech tags */}
           <div
-            className={`mt-4 flex flex-wrap gap-1.5 ${isLeft ? "sm:justify-end" : ""}`}
+            className={`mt-4 flex flex-wrap gap-1.5`}
           >
             {item.technologies.map((tech) => (
               <span
@@ -173,10 +176,10 @@ function TimelineItem({
   );
 }
 
-function formatDate(dateStr: string): string {
+function formatDate(dateStr: string, locale: Locale): string {
   const [year, month] = dateStr.split("-");
   const date = new Date(Number(year), Number(month) - 1);
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(locale === "es" ? "es-CO" : "en-US", {
     month: "short",
     year: "numeric",
   });

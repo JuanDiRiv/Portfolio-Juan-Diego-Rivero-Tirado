@@ -39,52 +39,56 @@ export function AboutSection({
                   key={s}
                   className="flex items-start gap-2 text-sm leading-6 text-muted-foreground"
                 >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan" />
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan" />
                   {s}
                 </li>
               ))}
             </ul>
           </AnimatedDiv>
 
-          <AnimatedDiv
-            delay={0.2}
-            className="rounded-2xl border border-border/50 bg-card/50 p-6 transition-all hover:border-neon-magenta/30 hover:shadow-[0_0_20px_rgba(var(--neon-magenta-rgb),0.08)] glass"
-          >
-            <h3 className="text-base font-semibold tracking-tight text-neon-magenta">
-              {t.about.learningTitle}
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {p.learningNow.map((s) => (
-                <li
-                  key={s}
-                  className="flex items-start gap-2 text-sm leading-6 text-muted-foreground"
-                >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-magenta" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </AnimatedDiv>
+          {p.learningNow.length > 0 ? (
+            <AnimatedDiv
+              delay={0.2}
+              className="rounded-2xl border border-border/50 bg-card/50 p-6 transition-all hover:border-neon-magenta/30 hover:shadow-[0_0_20px_rgba(var(--neon-magenta-rgb),0.08)] glass"
+            >
+              <h3 className="text-base font-semibold tracking-tight text-neon-magenta">
+                {t.about.learningTitle}
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {p.learningNow.map((s) => (
+                  <li
+                    key={s}
+                    className="flex items-start gap-2 text-sm leading-6 text-muted-foreground"
+                  >
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-magenta" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </AnimatedDiv>
+          ) : null}
 
-          <AnimatedDiv
-            delay={0.3}
-            className="rounded-2xl border border-border/50 bg-card/50 p-6 transition-all hover:border-neon-green/30 hover:shadow-[0_0_20px_rgba(var(--neon-green-rgb),0.08)] glass md:col-span-2 lg:col-span-1"
-          >
-            <h3 className="text-base font-semibold tracking-tight text-neon-green">
-              {t.about.hobbiesTitle}
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {p.hobbies.map((h) => (
-                <li
-                  key={h}
-                  className="flex items-start gap-2 text-sm leading-6 text-muted-foreground"
-                >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-green" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </AnimatedDiv>
+          {p.hobbies.length > 0 ? (
+            <AnimatedDiv
+              delay={0.3}
+              className="rounded-2xl border border-border/50 bg-card/50 p-6 transition-all hover:border-neon-green/30 hover:shadow-[0_0_20px_rgba(var(--neon-green-rgb),0.08)] glass md:col-span-2 lg:col-span-1"
+            >
+              <h3 className="text-base font-semibold tracking-tight text-neon-green">
+                {t.about.hobbiesTitle}
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {p.hobbies.map((h) => (
+                  <li
+                    key={h}
+                    className="flex items-start gap-2 text-sm leading-6 text-muted-foreground"
+                  >
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-green" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </AnimatedDiv>
+          ) : null}
         </div>
       </Container>
     </AnimatedSection>

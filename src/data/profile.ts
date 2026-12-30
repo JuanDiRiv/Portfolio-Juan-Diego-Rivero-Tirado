@@ -5,11 +5,11 @@ type LocalizedProfile = Record<Locale, Profile>;
 export const profile: LocalizedProfile = {
   es: {
     name: "Juan Diego Rivero Tirado",
-    headline: "SSR Front-End Developer | React, Next.js, TypeScript",
+    headline: "Full-Stack Engineer | React, Next.js, Node.js, TypeScript",
     email: "juandirivero@gmail.com",
-    location: "Chia Cundinamarca, Colombia",
+    location: "Chía, Cundinamarca, Colombia",
     summary:
-      "SSR Front-End Developer con +4 años de experiencia desarrollando aplicaciones web modernas utilizando React, Next.js y TypeScript. Enfocado en la creación de UI escalables, optimizadas y accesibles, con experiencia en Tailwind CSS, design systems y consumo de APIs, dentro de entornos ágiles.",
+      "Desarrollador full-stack con 5 años de experiencia construyendo aplicaciones web empresariales con JavaScript, TypeScript, React, Next.js y Node.js, incluyendo diseño e integración de APIs REST, bases de datos y flujos de CI/CD. He entregado soluciones con hasta un 60 % de mejora en tiempos de carga y avances medibles en Lighthouse y SEO.",
     headshot: {
       src: "/images/headshot.png",
       alt: "Foto de perfil de Juan Diego Rivero Tirado",
@@ -22,7 +22,7 @@ export const profile: LocalizedProfile = {
         statusMessage: "Disponible · Suelo responder a la brevedad",
         placeholder: "Escribe tu mensaje…",
         chatMessage:
-          "Hola, soy Juan Diego. ¿En qué puedo ayudarte?, Estoy abierto a oportunidades laborales y colaboraciones. hazme saber cómo puedo ayudarte. ",
+          "Hola, soy Juan Diego. Estoy abierto a oportunidades laborales y colaboraciones. ¿En qué puedo ayudarte?",
       },
     },
     cv: {
@@ -40,11 +40,11 @@ export const profile: LocalizedProfile = {
   },
   en: {
     name: "Juan Diego Rivero Tirado",
-    headline: "SSR Front-End Developer | React, Next.js, TypeScript",
+    headline: "Full-Stack Engineer | React, Next.js, Node.js, TypeScript",
     email: "juandirivero@gmail.com",
-    location: "Chia Cundinamarca, Colombia",
+    location: "Chía, Cundinamarca, Colombia",
     summary:
-      "SSR Front-End Developer with 4+ years of experience building modern web applications using React, Next.js, and TypeScript. Focused on creating scalable, high-performance, and accessible UIs, with experience in Tailwind CSS, design systems, and API consumption, working within agile environments.",
+      "Full-stack developer with 5 years of experience building enterprise web applications with JavaScript, TypeScript, React, Next.js, and Node.js, including REST API design and integration, databases, and CI/CD workflows. I have delivered solutions with up to a 60% improvement in load times and measurable gains in Lighthouse and SEO.",
     headshot: {
       src: "/images/headshot.png",
       alt: "Profile photo of Juan Diego Rivero Tirado",

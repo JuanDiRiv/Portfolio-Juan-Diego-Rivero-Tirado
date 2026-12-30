@@ -11,12 +11,12 @@
   --accent-rgb: 37, 99, 235;
   --accent-foreground: #ffffff;
   --ring: #2563eb;
-  --neon-cyan: #00f0ff;
-  --neon-cyan-rgb: 0, 240, 255;
-  --neon-magenta: #ff00e5;
-  --neon-magenta-rgb: 255, 0, 229;
-  --neon-green: #39ff14;
-  --neon-green-rgb: 57, 255, 20;
+  --neon-cyan: #0e7490;
+  --neon-cyan-rgb: 14, 116, 144;
+  --neon-magenta: #a21caf;
+  --neon-magenta-rgb: 162, 28, 175;
+  --neon-green: #15803d;
+  --neon-green-rgb: 21, 128, 61;
 }
 
 @theme inline {
