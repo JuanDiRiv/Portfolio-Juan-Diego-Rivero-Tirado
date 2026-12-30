@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "firebase": "^13.5.1",
-    "firebase-admin": "^14.7.0",
+    "firebase-admin": "^13.10.0",
     "framer-motion": "^15.0.4",
     "next": "^16.5.3",
     "openai": "^7.82.1",
